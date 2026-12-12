@@ -25,7 +25,7 @@ import {
 const BuyCreditsModal = lazy(() => import('@/components/modals/BuyCreditsModal'));
 
 // Validado con el validador de paletas (modo oscuro): rosa de marca y azul.
-const COLOR_COBROS = '#f000b8';
+const COLOR_COBROS = '#7f62ef';
 const COLOR_PAGOS = '#0284c7';
 
 const NOMBRE_TIPO: Record<TipoMovimiento, string> = {

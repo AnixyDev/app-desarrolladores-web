@@ -6,7 +6,7 @@ interface TimeDistributionChartProps {
 }
 
 // 8 colores distintos antes de repetir (con 6 proyectos, el 6.º repetía el del 1.º).
-const COLORS = ['#f000b8', '#a21caf', '#7c3aed', '#4f46e5', '#2563eb', '#0891b2', '#0d9488', '#db2777'];
+const COLORS = ['#7f62ef', '#a21caf', '#7c3aed', '#4f46e5', '#2563eb', '#0891b2', '#0d9488', '#db2777'];
 
 const horas = (h: number) => `${h.toLocaleString('es-ES', { maximumFractionDigits: 1 })} h`;
 

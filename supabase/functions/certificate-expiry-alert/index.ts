@@ -80,7 +80,7 @@ function cuerpo(nombre: string, dias: number, fechaTexto: string, titular: strin
       </p>
       <p style="margin:0 0 24px;">
         <a href="${URL_AJUSTES}"
-           style="background:#d9009f;color:#fff;text-decoration:none;padding:10px 20px;border-radius:8px;font-weight:600;font-size:14px;display:inline-block;">
+           style="background:#7f62ef;color:#fff;text-decoration:none;padding:10px 20px;border-radius:8px;font-weight:600;font-size:14px;display:inline-block;">
           Subir el certificado renovado
         </a>
       </p>

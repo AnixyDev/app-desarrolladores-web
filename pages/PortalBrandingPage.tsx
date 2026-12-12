@@ -14,7 +14,7 @@ import { useToast } from '@/hooks/useToast';
 import { supabase } from '@/lib/supabaseClient';
 import { ZapIcon, UploadIcon, CopyIcon, CheckCircleIcon } from '@/components/icons/Icon';
 
-const DEFAULT_BRAND_COLOR = '#d9009f';
+const DEFAULT_BRAND_COLOR = '#7f62ef';
 
 const PortalBrandingPage: React.FC = () => {
     const { profile, updateProfile } = useAppStore(useShallow(s => ({ profile: s.profile, updateProfile: s.updateProfile })));

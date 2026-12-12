@@ -56,10 +56,10 @@ export const sumarDias = (iso: string, dias: number): string => {
     return new Date(base + dias * 86_400_000).toISOString().slice(0, 10);
 };
 
-/** "#d9009f" → [217, 0, 159]; si no es un color válido, el rosa de la marca. */
+/** "#7f62ef" → [127, 98, 239]; si no es un color válido, el morado de la marca. */
 export const colorRgb = (hex?: string | null): [number, number, number] => {
     const m = /^#?([0-9a-f]{6})$/i.exec((hex || '').trim());
-    const v = m ? m[1] : 'd9009f';
+    const v = m ? m[1] : '7f62ef';
     return [parseInt(v.slice(0, 2), 16), parseInt(v.slice(2, 4), 16), parseInt(v.slice(4, 6), 16)];
 };
 

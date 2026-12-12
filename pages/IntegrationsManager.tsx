@@ -55,7 +55,7 @@ const IntegrationCard: React.FC<{ integration: Integration; onDelete: (id: strin
   const isLastTestSuccessful = integration.lastTest?.success;
 
   return (
-    <div className="bg-gray-800 p-5 rounded-xl shadow-lg border border-gray-700 hover:border-fuchsia-600 transition duration-300">
+    <div className="bg-gray-800 p-5 rounded-xl shadow-lg border border-gray-700 hover:border-primary-600 transition duration-300">
       <div className="flex justify-between items-start">
         <h3 className="text-xl font-bold text-white mb-1">{integration.name}</h3>
         <span className={`px-3 py-1 text-xs font-medium rounded-full ${integration.isActive ? 'bg-green-600 text-white' : 'bg-red-600 text-white'}`}>
@@ -64,8 +64,8 @@ const IntegrationCard: React.FC<{ integration: Integration; onDelete: (id: strin
       </div>
       
       <p className="text-sm text-gray-400 mb-3 flex items-center">
-        <ZapIcon className="w-4 h-4 mr-2 text-fuchsia-400" />
-        Evento: <span className="font-medium ml-1 text-fuchsia-200">
+        <ZapIcon className="w-4 h-4 mr-2 text-primary-400" />
+        Evento: <span className="font-medium ml-1 text-primary-200">
             {availableEvents.find(e => e.id === integration.event)?.name || integration.event}
         </span>
       </p>
@@ -125,22 +125,22 @@ const AddIntegrationForm: React.FC<{ onClose: () => void; onSave: (integration: 
 
   return (
     <div className="fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center p-4 z-50">
-      <div className="bg-gray-800 p-6 rounded-xl w-full max-w-lg shadow-2xl border-t-4 border-fuchsia-600">
+      <div className="bg-gray-800 p-6 rounded-xl w-full max-w-lg shadow-2xl border-t-4 border-primary-600">
         <h2 className="text-2xl font-bold mb-6 text-white border-b border-gray-700 pb-2">Añadir Nueva Integración</h2>
         <form onSubmit={handleSubmit} className="space-y-4">
-          <input id="name" type="text" value={name} onChange={(e) => setName(e.target.value)} required className="w-full p-2 bg-gray-700 text-white rounded-lg border border-gray-600 focus:border-fuchsia-500 outline-none" placeholder="Nombre de la Integración"/>
-          <input id="url" type="url" value={url} onChange={(e) => setUrl(e.target.value)} required className="w-full p-2 bg-gray-700 text-white rounded-lg border border-gray-600 focus:border-fuchsia-500 outline-none" placeholder="https://hooks.slack.com/services/… o la URL de Zapier/Make"/>
+          <input id="name" type="text" value={name} onChange={(e) => setName(e.target.value)} required className="w-full p-2 bg-gray-700 text-white rounded-lg border border-gray-600 focus:border-primary-500 outline-none" placeholder="Nombre de la Integración"/>
+          <input id="url" type="url" value={url} onChange={(e) => setUrl(e.target.value)} required className="w-full p-2 bg-gray-700 text-white rounded-lg border border-gray-600 focus:border-primary-500 outline-none" placeholder="https://hooks.slack.com/services/… o la URL de Zapier/Make"/>
           {urlError && <p className="text-xs text-red-400 -mt-2">{urlError}</p>}
-          <select id="event" value={event} onChange={(e) => setEvent(e.target.value)} required className="w-full p-2 bg-gray-700 text-white rounded-lg border border-gray-600 focus:border-fuchsia-500 outline-none">
+          <select id="event" value={event} onChange={(e) => setEvent(e.target.value)} required className="w-full p-2 bg-gray-700 text-white rounded-lg border border-gray-600 focus:border-primary-500 outline-none">
             {availableEvents.map(e => (<option key={e.id} value={e.id}>{e.name}</option>))}
           </select>
           <div className="flex items-center">
-            <input id="isActive" type="checkbox" checked={isActive} onChange={(e) => setIsActive(e.target.checked)} className="w-4 h-4 text-fuchsia-600 bg-gray-700 border-gray-600 rounded focus:ring-fuchsia-500"/>
+            <input id="isActive" type="checkbox" checked={isActive} onChange={(e) => setIsActive(e.target.checked)} className="w-4 h-4 text-primary-600 bg-gray-700 border-gray-600 rounded focus:ring-primary-500"/>
             <label htmlFor="isActive" className="ml-2 text-sm font-medium text-gray-300">Activo</label>
           </div>
           <div className="flex justify-end space-x-3 pt-4">
             <button type="button" onClick={onClose} className={`${buttonStyle} bg-gray-600 text-white hover:bg-gray-700`}>Cancelar</button>
-            <button type="submit" disabled={saving} className={`${buttonStyle} bg-fuchsia-600 text-black hover:bg-fuchsia-700 disabled:opacity-50`}>
+            <button type="submit" disabled={saving} className={`${buttonStyle} bg-primary-600 text-white hover:bg-primary-700 disabled:opacity-50`}>
               <PlusIcon className="w-4 h-4 mr-2" />{saving ? 'Guardando...' : 'Guardar'}
             </button>
           </div>
@@ -300,7 +300,7 @@ const IntegrationsManager: React.FC = () => {
               </p>
               <Link
                 to="/billing"
-                className={`${buttonStyle} bg-fuchsia-600 text-black hover:bg-fuchsia-700 w-full`}
+                className={`${buttonStyle} bg-primary-600 text-white hover:bg-primary-700 w-full`}
               >
                 Actualizar a Teams
               </Link>
@@ -315,7 +315,7 @@ const IntegrationsManager: React.FC = () => {
     <div className="space-y-8">
       <div className="flex justify-between items-center">
         <h1 className="text-2xl font-semibold text-white flex items-center gap-2"><SettingsIcon/> Gestor de Automatización</h1>
-        <button onClick={() => setIsModalOpen(true)} className={`${buttonStyle} bg-fuchsia-600 text-black hover:bg-fuchsia-700`}>
+        <button onClick={() => setIsModalOpen(true)} className={`${buttonStyle} bg-primary-600 text-white hover:bg-primary-700`}>
           <PlusIcon className="w-4 h-4 mr-2" />Añadir Integración
         </button>
       </div>

@@ -50,7 +50,7 @@ const BuyCreditsModal: React.FC<BuyCreditsModalProps> = ({ isOpen, onClose, cred
     }`}>
         {popular && (
             <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 w-full text-center">
-                <span className="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-purple-500 to-fuchsia-500 text-white shadow-lg">
+                <span className="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-purple-500 to-primary-500 text-white shadow-lg">
                     <StarIcon className="w-3 h-3 mr-1 fill-current" /> Mejor Valor
                 </span>
             </div>
@@ -83,7 +83,7 @@ const BuyCreditsModal: React.FC<BuyCreditsModalProps> = ({ isOpen, onClose, cred
             disabled={!!isLoading}
             className={`w-full py-2.5 px-4 rounded-xl font-bold text-sm transition-all duration-200 shadow-lg flex items-center justify-center ${
                 popular 
-                ? 'bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white hover:shadow-purple-500/40' 
+                ? 'bg-gradient-to-r from-purple-600 to-primary-600 text-white hover:shadow-purple-500/40' 
                 : 'bg-gray-800 text-white hover:bg-gray-700 border border-gray-700'
             }`}
         >

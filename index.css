@@ -108,11 +108,11 @@ body {
 
 /* Utilidades de Marca */
 .gradient-brand {
-  background: linear-gradient(135deg, #d9009f 0%, #8b5cf6 100%);
+  background: linear-gradient(135deg, #7f62ef 0%, #8b5cf6 100%);
 }
 
 .gradient-brand-text {
-  background: linear-gradient(135deg, #d9009f 0%, #8b5cf6 100%);
+  background: linear-gradient(135deg, #7f62ef 0%, #8b5cf6 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

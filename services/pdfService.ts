@@ -247,7 +247,7 @@ async function buildInvoicePdfDocument(
         head: [tableColumn],
         body: tableRows,
         theme: 'striped',
-        headStyles: { fillColor: profile.pdf_color || '#d9009f' },
+        headStyles: { fillColor: profile.pdf_color || '#7f62ef' },
     });
 
     // --- Totals Section ---
@@ -554,11 +554,11 @@ export const generateTaxReportPdf = (
             ['Beneficio neto', formatCurrency(totals.beneficio)],
         ],
         theme: 'striped',
-        headStyles: { fillColor: profile.pdf_color || '#d9009f' },
+        headStyles: { fillColor: profile.pdf_color || '#7f62ef' },
         columnStyles: { 1: { halign: 'right' } },
     });
 
-    const cabecera = { theme: 'striped' as const, headStyles: { fillColor: profile.pdf_color || '#d9009f' }, columnStyles: { 0: { cellWidth: 18 }, 2: { halign: 'right' as const } } };
+    const cabecera = { theme: 'striped' as const, headStyles: { fillColor: profile.pdf_color || '#7f62ef' }, columnStyles: { 0: { cellWidth: 18 }, 2: { halign: 'right' as const } } };
     const fila = (casilla: string, texto: string, cents: number) => [casilla, texto, formatCurrency(cents)];
     const filaFinal = (casilla: string, texto: string, cents: number) => [
         { content: casilla, styles: { fontStyle: 'bold' as const } },

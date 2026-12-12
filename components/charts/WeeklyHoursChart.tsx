@@ -18,7 +18,7 @@ const WeeklyHoursChart: React.FC<WeeklyHoursChartProps> = ({ data }) => {
                     formatter={(value: number) => [`${value.toFixed(2)} horas`, 'Horas registradas']}
                     labelStyle={{ color: '#ffffff' }}
                 />
-                <Bar dataKey="hours" fill="#f000b8" name="Horas" />
+                <Bar dataKey="hours" fill="#7f62ef" name="Horas" />
             </BarChart>
         </ResponsiveContainer>
     );

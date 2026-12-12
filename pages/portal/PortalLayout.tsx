@@ -7,7 +7,7 @@ import {
   leerFichaPreferida, nombreDelFreelancer,
 } from '@/lib/portalClientes';
 
-const DEFAULT_BRAND_COLOR = '#d9009f';
+const DEFAULT_BRAND_COLOR = '#7f62ef';
 
 export const esRutaDeLoginDelPortal = (ruta: string): boolean =>
   ruta.replace(/\/+$/, '') === '/portal/login';

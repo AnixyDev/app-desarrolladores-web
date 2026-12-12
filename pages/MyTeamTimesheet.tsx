@@ -124,14 +124,14 @@ const MyTeamTimesheet: React.FC = () => {
     setManualEntry(prev => ({ ...prev, [name]: value }));
   };
 
-  const buttonStyle = 'px-4 py-2 font-semibold rounded-lg transition duration-200 shadow-md shadow-fuchsia-500/30 flex items-center justify-center';
+  const buttonStyle = 'px-4 py-2 font-semibold rounded-lg transition duration-200 shadow-md shadow-primary-500/30 flex items-center justify-center';
 
   const TaskCard: React.FC<{ task: Task }> = ({ task }) => {
     const isThisTaskRunning = activeTimer?.taskId === task.id;
     const isDone = task.status === 'done' || task.status === 'completed';
 
     return (
-      <div className={`bg-gray-800 p-4 rounded-xl shadow-lg border-l-4 ${isDone ? 'border-gray-500' : 'border-fuchsia-500'}`}>
+      <div className={`bg-gray-800 p-4 rounded-xl shadow-lg border-l-4 ${isDone ? 'border-gray-500' : 'border-primary-500'}`}>
         <div className="flex justify-between items-start">
           <h3 className={`font-semibold text-lg ${isDone ? 'text-gray-500 line-through' : 'text-white'}`}>{task.description}</h3>
           <button
@@ -149,7 +149,7 @@ const MyTeamTimesheet: React.FC = () => {
             <button
               onClick={() => isThisTaskRunning ? handleStop() : handleStart(task)}
               disabled={!!activeTimer && !isThisTaskRunning}
-              className={`w-full ${buttonStyle} ${isThisTaskRunning ? 'bg-red-600 text-white hover:bg-red-700' : activeTimer ? 'bg-gray-600 text-gray-400 cursor-not-allowed' : 'bg-fuchsia-600 text-black hover:bg-fuchsia-700'}`}
+              className={`w-full ${buttonStyle} ${isThisTaskRunning ? 'bg-red-600 text-white hover:bg-red-700' : activeTimer ? 'bg-gray-600 text-gray-400 cursor-not-allowed' : 'bg-primary-600 text-white hover:bg-primary-700'}`}
             >
               {isThisTaskRunning ? <><Pause className="w-5 h-5 mr-2" /> Detener</> : <><Play className="w-5 h-5 mr-2" /> Iniciar Tiempo</>}
             </button>
@@ -165,7 +165,7 @@ const MyTeamTimesheet: React.FC = () => {
         <header className="mb-8 border-b border-gray-800 pb-4 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
           <div>
             <h1 className="text-3xl font-bold text-white flex items-center">
-              <Clock className="w-7 h-7 text-fuchsia-500 mr-3" />
+              <Clock className="w-7 h-7 text-primary-500 mr-3" />
               Mi Tiempo y Tareas
             </h1>
             <p className="text-gray-400">
@@ -177,9 +177,9 @@ const MyTeamTimesheet: React.FC = () => {
           {isTimerNotificationSupported() && notificationPermission !== 'granted' && (
             <button
               onClick={handleEnableTimerNotifications}
-              className="flex items-center gap-2 px-3 py-2 rounded-lg bg-gray-800 border border-gray-700 text-sm text-gray-300 hover:border-fuchsia-500/50 transition-colors shrink-0"
+              className="flex items-center gap-2 px-3 py-2 rounded-lg bg-gray-800 border border-gray-700 text-sm text-gray-300 hover:border-primary-500/50 transition-colors shrink-0"
             >
-              <Bell className="w-4 h-4 text-fuchsia-400" />
+              <Bell className="w-4 h-4 text-primary-400" />
               Activar avisos de fichaje
             </button>
           )}
@@ -188,7 +188,7 @@ const MyTeamTimesheet: React.FC = () => {
         <div className="bg-gray-900 p-6 rounded-xl shadow-2xl mb-8 border border-gray-800">
           <div className="flex flex-col sm:flex-row justify-between items-center">
             <div className="mb-4 sm:mb-0">
-              <p className="text-sm uppercase tracking-wider text-fuchsia-500 font-bold">Temporizador Global</p>
+              <p className="text-sm uppercase tracking-wider text-primary-500 font-bold">Temporizador Global</p>
               <h2 className="text-4xl font-extrabold text-white mt-1">{formatDuration(elapsedTime)}</h2>
               <p className="text-gray-400 text-sm mt-1">
                 {activeTimer ? `Trabajando en: ${activeTimer.description}` : 'Selecciona una tarea para iniciar el tiempo.'}
@@ -213,7 +213,7 @@ const MyTeamTimesheet: React.FC = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2">
-            <h2 className="text-xl font-semibold text-white mb-4 flex items-center"><ListTodo className="w-5 h-5 mr-2 text-fuchsia-500" /> Mis Tareas Asignadas</h2>
+            <h2 className="text-xl font-semibold text-white mb-4 flex items-center"><ListTodo className="w-5 h-5 mr-2 text-primary-500" /> Mis Tareas Asignadas</h2>
             <div className="space-y-4">
               {relevantTasks.filter(t => !(t.status === 'done' || t.status === 'completed')).map(task => (
                 <TaskCard key={task.id} task={task} />
@@ -232,30 +232,30 @@ const MyTeamTimesheet: React.FC = () => {
           
           <div>
             <div className="bg-gray-900 p-6 rounded-xl shadow-xl mb-8 border border-gray-800">
-              <h2 className="text-xl font-semibold text-white mb-4 border-b border-gray-800 pb-2 flex items-center"><Plus className="w-5 h-5 mr-2 text-fuchsia-500" /> Registro Manual de Tiempo</h2>
+              <h2 className="text-xl font-semibold text-white mb-4 border-b border-gray-800 pb-2 flex items-center"><Plus className="w-5 h-5 mr-2 text-primary-500" /> Registro Manual de Tiempo</h2>
               <form onSubmit={handleManualEntry} className="space-y-4">
                 <div>
                     <label className="block text-sm font-medium text-gray-300 mb-1">Proyecto</label>
-                    <select name="project_id" value={manualEntry.project_id} onChange={handleManualInputChange} className="w-full p-2 bg-gray-800 text-white rounded-lg border border-gray-700 focus:border-fuchsia-500 outline-none" required>
+                    <select name="project_id" value={manualEntry.project_id} onChange={handleManualInputChange} className="w-full p-2 bg-gray-800 text-white rounded-lg border border-gray-700 focus:border-primary-500 outline-none" required>
                         <option value="" disabled>Selecciona un proyecto</option>
                         {scopedProjects.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
                     </select>
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-300 mb-1">Descripción</label>
-                  <input name="description" type="text" value={manualEntry.description} onChange={handleManualInputChange} className="w-full p-2 bg-gray-800 text-white rounded-lg border border-gray-700 focus:border-fuchsia-500 outline-none" placeholder="Ej. Revisión de código" required/>
+                  <input name="description" type="text" value={manualEntry.description} onChange={handleManualInputChange} className="w-full p-2 bg-gray-800 text-white rounded-lg border border-gray-700 focus:border-primary-500 outline-none" placeholder="Ej. Revisión de código" required/>
                 </div>
                 <div className="flex space-x-3">
                     <div className="flex-1">
                         <label className="block text-sm font-medium text-gray-300 mb-1">Horas</label>
-                        <input name="hours" type="number" step="0.1" min="0.1" value={manualEntry.hours} onChange={handleManualInputChange} className="w-full p-2 bg-gray-800 text-white rounded-lg border border-gray-700 focus:border-fuchsia-500 outline-none" required/>
+                        <input name="hours" type="number" step="0.1" min="0.1" value={manualEntry.hours} onChange={handleManualInputChange} className="w-full p-2 bg-gray-800 text-white rounded-lg border border-gray-700 focus:border-primary-500 outline-none" required/>
                     </div>
                     <div className="flex-1">
                         <label className="block text-sm font-medium text-gray-300 mb-1">Fecha</label>
-                        <input name="date" type="date" value={manualEntry.date} onChange={handleManualInputChange} className="w-full p-2 bg-gray-800 text-white rounded-lg border border-gray-700 focus:border-fuchsia-500 outline-none" required/>
+                        <input name="date" type="date" value={manualEntry.date} onChange={handleManualInputChange} className="w-full p-2 bg-gray-800 text-white rounded-lg border border-gray-700 focus:border-primary-500 outline-none" required/>
                     </div>
                 </div>
-                <button type="submit" className={`${buttonStyle} w-full bg-fuchsia-600 text-black hover:bg-fuchsia-700`}>
+                <button type="submit" className={`${buttonStyle} w-full bg-primary-600 text-white hover:bg-primary-700`}>
                   <Plus className="w-5 h-5 mr-2" />
                   Añadir Registro
                 </button>
@@ -263,7 +263,7 @@ const MyTeamTimesheet: React.FC = () => {
             </div>
 
             <div className="bg-gray-900 p-6 rounded-xl shadow-xl border border-gray-800">
-              <h2 className="text-xl font-semibold text-white mb-4 border-b border-gray-800 pb-2 flex items-center"><Calendar className="w-5 h-5 mr-2 text-fuchsia-500" /> Registros Recientes</h2>
+              <h2 className="text-xl font-semibold text-white mb-4 border-b border-gray-800 pb-2 flex items-center"><Calendar className="w-5 h-5 mr-2 text-primary-500" /> Registros Recientes</h2>
               <div className="space-y-3 max-h-96 overflow-y-auto pr-2">
                 {scopedTimeEntries.map(entry => (
                   <div key={entry.id} className="p-3 bg-gray-800 rounded-lg flex justify-between items-center hover:bg-gray-700 transition duration-150">
@@ -271,7 +271,7 @@ const MyTeamTimesheet: React.FC = () => {
                       <p className="text-sm font-medium text-white">{entry.description || 'Sin descripción'}</p>
                       <p className="text-xs text-gray-400 flex items-center"><GitBranch className="w-3 h-3 mr-1" /> {scopedProjects.find(p=>p.id === entry.project_id)?.name} | {formatearFecha(entry.start_time)}</p>
                     </div>
-                    <span className="text-lg font-bold text-fuchsia-500">{(entry.duration_seconds/3600).toFixed(2)}h</span>
+                    <span className="text-lg font-bold text-primary-500">{(entry.duration_seconds/3600).toFixed(2)}h</span>
                   </div>
                 ))}
               </div>
