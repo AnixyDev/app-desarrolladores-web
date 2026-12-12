@@ -4,8 +4,8 @@ import { generateBudgetPdfBase64 } from '../../services/pdfService';
 
 describe('PDF de presupuestos y propuestas', () => {
     it('color de marca con respaldo', () => {
-        expect(colorRgb('#d9009f')).toEqual([217, 0, 159]);
-        expect(colorRgb('rojo')).toEqual([217, 0, 159]);
+        expect(colorRgb('#7f62ef')).toEqual([127, 98, 239]);
+        expect(colorRgb('rojo')).toEqual([127, 98, 239]);
         expect(colorRgb('00ff00')).toEqual([0, 255, 0]);
     });
     it('fechas sin husos horarios', () => {
@@ -31,7 +31,7 @@ describe('PDF de presupuestos y propuestas', () => {
         const b64 = generateBudgetPdfBase64(
             { id: 'a', user_id: 'u', client_id: 'c', description: 'Tienda', items: [{ description: 'Diseño', quantity: 1, price_cents: 90000 }], amount_cents: 90000, status: 'pending', created_at: '2026-09-28' },
             { name: 'Virginia', email: 'v@ejemplo.com' },
-            { full_name: 'Ana', business_name: 'Anixy', tax_id: '12345678Z', email: 'a@ejemplo.com', pdf_color: '#d9009f' } as any,
+            { full_name: 'Ana', business_name: 'Anixy', tax_id: '12345678Z', email: 'a@ejemplo.com', pdf_color: '#7f62ef' } as any,
         );
         expect(b64.startsWith('JVBERi0')).toBe(true);
     });

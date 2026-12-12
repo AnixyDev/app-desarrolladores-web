@@ -5,7 +5,7 @@ const AuthCard: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     return (
         <div className="relative bg-gray-900/80 backdrop-blur-sm border border-gray-800 rounded-2xl shadow-2xl shadow-black/40 w-full flex flex-col overflow-hidden">
             {/* Acento de marca: línea de degradado, el mismo gradiente que el logo */}
-            <div className="h-[3px] w-full bg-gradient-to-r from-[#F000B8] to-[#9D00FF]" aria-hidden="true" />
+            <div className="h-[3px] w-full bg-gradient-to-r from-[#7f62ef] to-[#9D00FF]" aria-hidden="true" />
             <div className="p-8">
                 {children}
             </div>

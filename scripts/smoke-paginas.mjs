@@ -104,7 +104,7 @@ const ESQUEMA = {
 };
 
 const PERFIL = { id:UID, user_id:UID, full_name:'Ana', email:'prueba@ejemplo.com', plan:'Pro',
-  role:'admin', ai_credits:100, business_name:'Empresa', tax_id:'00000000T', pdf_color:'#F000B8',
+  role:'admin', ai_credits:100, business_name:'Empresa', tax_id:'00000000T', pdf_color:'#7f62ef',
   veri_factu_enabled:true, veri_factu_modality:'no_verifactu', signature_credits:5,
   profitability_alerts_enabled:false, skills:[], email_notifications:{} };
 

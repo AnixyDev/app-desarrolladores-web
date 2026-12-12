@@ -97,7 +97,7 @@ const ProfitabilityByClientChart: React.FC<ChartProps> = ({ data }) => {
           <Bar
             dataKey="profit"
             name="Beneficio neto"
-            fill="#f000b8"
+            fill="#7f62ef"
             barSize={isMobile ? 18 : 22}
             radius={[4, 4, 4, 4]}
           />

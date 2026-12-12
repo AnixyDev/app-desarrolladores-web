@@ -104,7 +104,7 @@ const MyJobPostsPage: React.FC = () => {
                                         <tr key={job.id} className="border-b border-gray-800 hover:bg-gray-800/50">
                                             <td className="p-4 font-semibold text-white">
                                                 <Link to={`/job-market/${job.id}`} className="hover:text-primary-400 flex items-center gap-2">
-                                                    {job.isFeatured && <Star className="w-4 h-4 text-fuchsia-500 fill-current shrink-0" />}
+                                                    {job.isFeatured && <Star className="w-4 h-4 text-primary-500 fill-current shrink-0" />}
                                                     {job.titulo}
                                                 </Link>
                                             </td>
@@ -125,7 +125,7 @@ const MyJobPostsPage: React.FC = () => {
                                                             onClick={() => handleFeatureJob(job)}
                                                             title="Destacar esta oferta"
                                                         >
-                                                            <Star className="w-4 h-4 text-fuchsia-500" />
+                                                            <Star className="w-4 h-4 text-primary-500" />
                                                         </Button>
                                                     )}
                                                     <Link to={`/post-job/${job.id}`} title="Editar oferta" className="inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-gray-800 border border-gray-700 text-gray-300 hover:text-white">

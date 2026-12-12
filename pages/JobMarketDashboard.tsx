@@ -29,16 +29,16 @@ const useDebounce = (value: string, delay: number) => {
 const JobCard: React.FC<{ job: Job, onApply: (job: Job) => void, onSave: (jobId: string) => void, isSaved: boolean }> = ({ job, onApply, onSave, isSaved }) => {
   let compatibilityColor = 'text-red-400 bg-red-900/30';
   if ((job.compatibilidadIA ?? 0) >= 80) {
-    compatibilityColor = 'text-fuchsia-500 bg-fuchsia-900/30'; 
+    compatibilityColor = 'text-primary-500 bg-primary-900/30'; 
   } else if ((job.compatibilidadIA ?? 0) >= 60) {
     compatibilityColor = 'text-yellow-400 bg-yellow-900/30';
   }
 
   return (
-    <div className={`bg-gray-900 p-6 rounded-xl border transition duration-300 flex flex-col md:flex-row justify-between relative ${job.isFeatured ? 'border-fuchsia-600 shadow-lg shadow-fuchsia-900/30' : 'border-gray-700 hover:border-fuchsia-600'}`}>
+    <div className={`bg-gray-900 p-6 rounded-xl border transition duration-300 flex flex-col md:flex-row justify-between relative ${job.isFeatured ? 'border-primary-600 shadow-lg shadow-primary-900/30' : 'border-gray-700 hover:border-primary-600'}`}>
       
       {job.isFeatured && (
-        <div className="absolute top-0 left-0 -translate-y-1/2 ml-4 px-3 py-1 text-xs font-bold rounded-full flex items-center shadow-lg bg-fuchsia-500 text-black">
+        <div className="absolute top-0 left-0 -translate-y-1/2 ml-4 px-3 py-1 text-xs font-bold rounded-full flex items-center shadow-lg bg-primary-500 text-white">
             <Star className="w-4 h-4 mr-1"/>
             Destacado
         </div>
@@ -74,7 +74,7 @@ const JobCard: React.FC<{ job: Job, onApply: (job: Job) => void, onSave: (jobId:
         
         <div className="flex flex-wrap gap-2">
           {(job.habilidades ?? []).map((skill, index) => (
-            <span key={index} className="px-3 py-1 text-xs font-medium rounded-full bg-gray-800 text-fuchsia-500 border border-fuchsia-900/50">
+            <span key={index} className="px-3 py-1 text-xs font-medium rounded-full bg-gray-800 text-primary-500 border border-primary-900/50">
               {skill}
             </span>
           ))}
@@ -86,7 +86,7 @@ const JobCard: React.FC<{ job: Job, onApply: (job: Job) => void, onSave: (jobId:
         
         <button
           onClick={() => onApply(job)}
-          className="w-full md:w-auto mt-2 px-4 py-2 bg-fuchsia-600 text-black font-semibold rounded-lg shadow-md hover:bg-fuchsia-700 transition duration-200 flex items-center justify-center"
+          className="w-full md:w-auto mt-2 px-4 py-2 bg-primary-600 text-white font-semibold rounded-lg shadow-md hover:bg-primary-700 transition duration-200 flex items-center justify-center"
         >
           <Zap className="w-4 h-4 mr-2" />
           Aplicar con IA
@@ -204,7 +204,7 @@ const JobMarketDashboard = () => {
       <div className="max-w-7xl mx-auto">
         <header className="mb-8">
           <h1 className="text-3xl font-bold text-white mb-2 flex items-center">
-            <TrendingUp className="w-7 h-7 text-fuchsia-500 mr-3" />
+            <TrendingUp className="w-7 h-7 text-primary-500 mr-3" />
             Mercado de Proyectos
           </h1>
           <p className="text-gray-400">
@@ -221,7 +221,7 @@ const JobMarketDashboard = () => {
                         placeholder="Buscar por título, habilidad..."
                         value={searchTerm}
                         onChange={e => setSearchTerm(e.target.value)}
-                        className="w-full bg-gray-800 text-white rounded-lg p-3 pl-10 border border-gray-700 focus:border-fuchsia-500 outline-none"
+                        className="w-full bg-gray-800 text-white rounded-lg p-3 pl-10 border border-gray-700 focus:border-primary-500 outline-none"
                     />
                 </div>
                 <div className="flex items-center gap-4 flex-wrap">
@@ -236,7 +236,7 @@ const JobMarketDashboard = () => {
                         id="sort" 
                         value={sort} 
                         onChange={e => setSort(e.target.value)}
-                        className="bg-gray-800 text-white rounded-lg p-3 border border-gray-700 focus:border-fuchsia-500 outline-none"
+                        className="bg-gray-800 text-white rounded-lg p-3 border border-gray-700 focus:border-primary-500 outline-none"
                         >
                         <option value="match">Mejor Match IA</option>
                         <option value="budget">Mayor Presupuesto</option>
@@ -252,7 +252,7 @@ const JobMarketDashboard = () => {
                         <label className="block text-sm font-medium text-white mb-2">Habilidades</label>
                         <div className="flex flex-wrap gap-2">
                             {allSkills.map(skill => (
-                                <button key={skill} type="button" onClick={() => handleSkillToggle(skill)} className={`px-3 py-1 text-xs font-medium rounded-full transition-colors duration-200 ${filters.skills.includes(skill) ? 'bg-fuchsia-600 text-black' : 'bg-gray-700 text-gray-300 hover:bg-gray-600'}`}>
+                                <button key={skill} type="button" onClick={() => handleSkillToggle(skill)} className={`px-3 py-1 text-xs font-medium rounded-full transition-colors duration-200 ${filters.skills.includes(skill) ? 'bg-primary-600 text-white' : 'bg-gray-700 text-gray-300 hover:bg-gray-600'}`}>
                                     {skill}
                                 </button>
                             ))}
@@ -263,17 +263,17 @@ const JobMarketDashboard = () => {
                         <div>
                             <label className="block text-sm font-medium text-white mb-2">Presupuesto (€)</label>
                             <div className="flex items-center gap-2">
-                                <input name="minBudget" type="number" placeholder="Mín" value={filters.minBudget} onChange={handleFilterChange} className="w-full bg-gray-700 text-white rounded-lg p-2 border border-gray-600 focus:border-fuchsia-500 outline-none"/>
+                                <input name="minBudget" type="number" placeholder="Mín" value={filters.minBudget} onChange={handleFilterChange} className="w-full bg-gray-700 text-white rounded-lg p-2 border border-gray-600 focus:border-primary-500 outline-none"/>
                                 <span>-</span>
-                                <input name="maxBudget" type="number" placeholder="Máx" value={filters.maxBudget} onChange={handleFilterChange} className="w-full bg-gray-700 text-white rounded-lg p-2 border border-gray-600 focus:border-fuchsia-500 outline-none"/>
+                                <input name="maxBudget" type="number" placeholder="Máx" value={filters.maxBudget} onChange={handleFilterChange} className="w-full bg-gray-700 text-white rounded-lg p-2 border border-gray-600 focus:border-primary-500 outline-none"/>
                             </div>
                         </div>
                         <div>
                             <label className="block text-sm font-medium text-white mb-2">Duración (semanas)</label>
                             <div className="flex items-center gap-2">
-                                <input name="minDuration" type="number" placeholder="Mín" value={filters.minDuration} onChange={handleFilterChange} className="w-full bg-gray-700 text-white rounded-lg p-2 border border-gray-600 focus:border-fuchsia-500 outline-none"/>
+                                <input name="minDuration" type="number" placeholder="Mín" value={filters.minDuration} onChange={handleFilterChange} className="w-full bg-gray-700 text-white rounded-lg p-2 border border-gray-600 focus:border-primary-500 outline-none"/>
                                 <span>-</span>
-                                <input name="maxDuration" type="number" placeholder="Máx" value={filters.maxDuration} onChange={handleFilterChange} className="w-full bg-gray-700 text-white rounded-lg p-2 border border-gray-600 focus:border-fuchsia-500 outline-none"/>
+                                <input name="maxDuration" type="number" placeholder="Máx" value={filters.maxDuration} onChange={handleFilterChange} className="w-full bg-gray-700 text-white rounded-lg p-2 border border-gray-600 focus:border-primary-500 outline-none"/>
                             </div>
                         </div>
                     </div>

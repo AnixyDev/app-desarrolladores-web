@@ -95,7 +95,7 @@ const TeamManagementDashboard: React.FC = () => {
               type="text"
               value={newMember.name}
               onChange={(e) => setNewMember(prev => ({ ...prev, name: e.target.value }))}
-              className="w-full p-3 bg-gray-800 text-white rounded-lg border border-gray-700 focus:border-fuchsia-500 focus:ring-1 focus:ring-fuchsia-500 outline-none"
+              className="w-full p-3 bg-gray-800 text-white rounded-lg border border-gray-700 focus:border-primary-500 focus:ring-1 focus:ring-primary-500 outline-none"
               required
             />
           </div>
@@ -105,7 +105,7 @@ const TeamManagementDashboard: React.FC = () => {
               type="email"
               value={newMember.email}
               onChange={(e) => setNewMember(prev => ({ ...prev, email: e.target.value }))}
-              className="w-full p-3 bg-gray-800 text-white rounded-lg border border-gray-700 focus:border-fuchsia-500 focus:ring-1 focus:ring-fuchsia-500 outline-none"
+              className="w-full p-3 bg-gray-800 text-white rounded-lg border border-gray-700 focus:border-primary-500 focus:ring-1 focus:ring-primary-500 outline-none"
               required
             />
           </div>
@@ -114,7 +114,7 @@ const TeamManagementDashboard: React.FC = () => {
             <select
               value={newMember.role}
               onChange={(e) => setNewMember(prev => ({ ...prev, role: e.target.value as UserData['role'] }))}
-              className="w-full p-3 bg-gray-800 text-white rounded-lg border border-gray-700 focus:border-fuchsia-500 outline-none"
+              className="w-full p-3 bg-gray-800 text-white rounded-lg border border-gray-700 focus:border-primary-500 outline-none"
             >
               {roles.map(role => (
                 <option key={role} value={role}>{role}</option>
@@ -126,7 +126,7 @@ const TeamManagementDashboard: React.FC = () => {
           <div className="pt-4 flex justify-end">
             <button
               type="submit"
-              className="px-6 py-3 font-semibold rounded-lg transition duration-200 bg-fuchsia-600 text-black hover:bg-fuchsia-700 shadow-lg shadow-fuchsia-500/50 flex items-center"
+              className="px-6 py-3 font-semibold rounded-lg transition duration-200 bg-primary-600 text-white hover:bg-primary-700 shadow-lg shadow-primary-500/50 flex items-center"
             >
               <Mail className="w-5 h-5 mr-2" />
               Enviar Invitación
@@ -138,12 +138,12 @@ const TeamManagementDashboard: React.FC = () => {
       <div className="max-w-7xl mx-auto">
         <header className="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center mb-8 border-b border-gray-800 pb-4">
           <h1 className="text-2xl sm:text-3xl font-bold text-white flex items-center">
-            <Users className="w-7 h-7 text-fuchsia-500 mr-3" />
+            <Users className="w-7 h-7 text-primary-500 mr-3" />
             Equipo
           </h1>
           <button
             onClick={() => setShowInviteModal(true)}
-            className="w-full sm:w-auto justify-center whitespace-nowrap px-6 py-2.5 font-semibold rounded-lg transition duration-200 bg-fuchsia-600 text-black hover:bg-fuchsia-700 shadow-md shadow-fuchsia-500/30 flex items-center"
+            className="w-full sm:w-auto justify-center whitespace-nowrap px-6 py-2.5 font-semibold rounded-lg transition duration-200 bg-primary-600 text-white hover:bg-primary-700 shadow-md shadow-primary-500/30 flex items-center"
           >
             <UserPlus className="w-5 h-5 mr-2" />
             Invitar Miembro
@@ -153,8 +153,8 @@ const TeamManagementDashboard: React.FC = () => {
         {/* NUEVO: si este usuario fue invitado al equipo de otro freelancer,
             se le muestra aquí a qué equipo pertenece y con qué rol. */}
         {teamMembership && (
-          <div className="mb-8 bg-fuchsia-950/30 border border-fuchsia-800/50 rounded-xl p-4 flex items-center gap-3">
-            <Users className="w-5 h-5 text-fuchsia-400 shrink-0" />
+          <div className="mb-8 bg-primary-950/30 border border-primary-800/50 rounded-xl p-4 flex items-center gap-3">
+            <Users className="w-5 h-5 text-primary-400 shrink-0" />
             <p className="text-sm text-gray-200">
               Perteneces al equipo de{' '}
               <span className="font-semibold text-white">
@@ -185,7 +185,7 @@ const TeamManagementDashboard: React.FC = () => {
                     <td className="p-4">
                       <div className="flex items-center">
                         <div className="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center mr-3">
-                          <User className="text-fuchsia-400" />
+                          <User className="text-primary-400" />
                         </div>
                         <div>
                           <p className="font-semibold text-white">{member.name}</p>

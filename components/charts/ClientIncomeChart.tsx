@@ -45,7 +45,7 @@ const ClientIncomeChart: React.FC<ChartProps> = ({ invoices }) => {
             formatter={(value: number) => formatCurrency(value)} 
         />
         <Legend wrapperStyle={{ color: '#a0a0a0' }}/>
-        <Bar dataKey="ingresos" fill="#f000b8" name="Ingresos" />
+        <Bar dataKey="ingresos" fill="#7f62ef" name="Ingresos" />
       </BarChart>
     </ResponsiveContainer>
   );

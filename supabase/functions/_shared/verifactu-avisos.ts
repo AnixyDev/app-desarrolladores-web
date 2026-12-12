@@ -40,7 +40,7 @@ const plantilla = (titulo: string, parrafos: string[], boton: { texto: string; u
     <h2 style="margin:0 0 12px;color:#dc2626;font-size:20px;">${escaparHtml(titulo)}</h2>
     ${parrafos.map((p) => `<p style="margin:0 0 16px;color:#333;font-size:15px;line-height:1.5;">${p}</p>`).join('')}
     <p style="margin:0 0 24px;">
-      <a href="${boton.url}" style="background:#d9009f;color:#fff;text-decoration:none;padding:10px 20px;border-radius:8px;font-weight:600;font-size:14px;display:inline-block;">${escaparHtml(boton.texto)}</a>
+      <a href="${boton.url}" style="background:#7f62ef;color:#fff;text-decoration:none;padding:10px 20px;border-radius:8px;font-weight:600;font-size:14px;display:inline-block;">${escaparHtml(boton.texto)}</a>
     </p>
     <p style="margin:0;color:#999;font-size:13px;">Recibes este aviso porque tienes activado el envío de tus facturas a la Agencia Tributaria (VERI*FACTU) en DevFreelancer.</p>
   </div>`;

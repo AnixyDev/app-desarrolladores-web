@@ -62,7 +62,7 @@ const IncomeExpenseChart: React.FC<ChartProps> = ({ invoices, expenses }) => {
             formatter={(value: number) => formatCurrency(value)} 
         />
         <Legend wrapperStyle={{ color: '#a0a0a0' }}/>
-        <Bar dataKey="ingresos" fill="#f000b8" name="Ingresos" radius={[4, 4, 0, 0]} />
+        <Bar dataKey="ingresos" fill="#7f62ef" name="Ingresos" radius={[4, 4, 0, 0]} />
         <Bar dataKey="gastos" fill="#ef4444" name="Gastos" radius={[4, 4, 0, 0]} />
       </BarChart>
     </ResponsiveContainer>

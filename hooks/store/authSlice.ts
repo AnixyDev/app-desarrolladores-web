@@ -18,7 +18,7 @@ const initialProfile: Profile = {
     role: 'Developer',
     ai_credits: 10,
     hourly_rate_cents: 0,
-    pdf_color: '#d9009f',
+    pdf_color: '#7f62ef',
     bio: '',
     skills: [],
     portfolio_url: '',
