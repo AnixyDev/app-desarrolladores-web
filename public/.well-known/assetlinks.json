@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "devfreelancer.app",
+      "sha256_cert_fingerprints": [
+        "A7:8C:27:0F:4E:DA:76:BA:77:FB:F6:73:37:A5:03:87:BA:E0:9B:37:51:7A:52:F1:FE:32:A4:F2:0D:E1:77:F8",
+        "1E:38:C7:41:71:89:6B:E6:91:21:E2:73:6D:07:EE:66:4B:62:F9:9F:BD:A8:86:E2:09:D5:9E:C2:9B:B5:3E:BF"
+      ]
+    }
+  }
+]
